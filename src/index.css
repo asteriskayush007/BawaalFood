@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+:root {
+  --color-chilli-red: #D92720;
+  --color-poster-red: #DF4B1D;
+  --color-haldi-yellow: #FFC928;
+  --color-cream: #FFF4DF;
+  --color-cream-light: #FFF9EE;
+  --color-cream-warm: #F8E9CE;
+  --color-deep-green: #164B35;
+  --color-sage-green: #7E8E4F;
+  --color-charcoal: #191512;
+  --color-orange: #F07824;
+
+  --font-poster: 'Anton', 'Bricolage Grotesque', sans-serif;
+  --font-display: 'Bricolage Grotesque', 'Baloo 2', sans-serif;
+  --font-desi: 'Baloo 2', 'Mukta', sans-serif;
+  --font-body: 'DM Sans', 'Poppins', 'Mukta', sans-serif;
+  --font-hindi: 'Tiro Devanagari Hindi', 'Mukta', sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-body);
+    background-color: var(--color-cream);
+    color: var(--color-charcoal);
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: var(--color-cream);
+    color: var(--color-charcoal);
+  }
+}
+
+.font-poster {
+  font-family: var(--font-poster);
+  letter-spacing: 0.015em;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-desi {
+  font-family: var(--font-desi);
+}
+
+.font-hindi {
+  font-family: var(--font-hindi);
+}
+
+/* Retro Indian street-sign 3D text treatment inspired by My Delhi */
+.street-sign-heading {
+  color: var(--color-haldi-yellow);
+  -webkit-text-stroke: 2px var(--color-charcoal);
+  text-shadow: 4px 4px 0 var(--color-charcoal);
+  paint-order: stroke fill;
+}
+
+.street-sign-heading-lg {
+  color: var(--color-haldi-yellow);
+  -webkit-text-stroke: 2.5px var(--color-charcoal);
+  text-shadow: 6px 6px 0 var(--color-charcoal);
+  paint-order: stroke fill;
+}
+
+/* Neo-brutalist hard offset shadows (sharp editorial frames, no AI bubble fluff) */
+.desi-frame {
+  border: 2px solid var(--color-charcoal);
+  box-shadow: 16px -16px 0 0 var(--color-charcoal);
+}
+
+.desi-frame-bl {
+  border: 2px solid var(--color-charcoal);
+  box-shadow: -14px 14px 0 0 var(--color-charcoal);
+}
+
+.desi-editorial-card {
+  border: 2px solid var(--color-charcoal);
+  box-shadow: 4px 4px 0 0 var(--color-charcoal);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.desi-editorial-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0 0 var(--color-charcoal);
+}
+
+/* Geometric diamond side strip inspired by My Delhi hero flanks */
+.diamond-strip-y {
+  background-color: var(--color-charcoal);
+  background-image:
+    linear-gradient(135deg, var(--color-haldi-yellow) 25%, transparent 25%),
+    linear-gradient(225deg, var(--color-haldi-yellow) 25%, transparent 25%),
+    linear-gradient(45deg, var(--color-haldi-yellow) 25%, transparent 25%),
+    linear-gradient(315deg, var(--color-haldi-yellow) 25%, var(--color-charcoal) 25%);
+  background-position: 22px 0, 22px 0, 0 0, 0 0;
+  background-size: 44px 44px;
+  background-repeat: repeat-y;
+}
+
+/* Marquee tracks */
+@keyframes marqueeLeft {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marqueeRight {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-marquee-left {
+  display: flex;
+  width: max-content;
+  animation: marqueeLeft 42s linear infinite;
+}
+
+.animate-marquee-right {
+  display: flex;
+  width: max-content;
+  animation: marqueeRight 46s linear infinite;
+}
+
+.marquee-pause:hover .animate-marquee-left,
+.marquee-pause:hover .animate-marquee-right {
+  animation-play-state: paused;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-cream);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-chilli-red);
+  border: 2px solid var(--color-cream);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-charcoal);
+}
