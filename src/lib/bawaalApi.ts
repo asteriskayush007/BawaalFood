@@ -1,8 +1,12 @@
-export const BAWAAL_BRAND_SLUG = 'bawaal' as const;
+export const BAWAAL_BRAND_SLUG =
+  ((import.meta.env.VITE_BRAND_SLUG as string | undefined)?.trim() || 'bawaal') as string;
 
+const CENTRAL_PROD_BACKEND_URL = 'https://biryani-heritage-takeaway-website.onrender.com';
+const configuredBackendUrl =
+  (import.meta.env.VITE_BACKEND_URL as string | undefined)?.trim().replace(/\/+$/, '') || '';
 const BACKEND_URL =
-  (import.meta.env.VITE_BACKEND_URL as string | undefined)?.replace(/\/+$/, '') ||
-  'http://localhost:5001';
+  configuredBackendUrl ||
+  (import.meta.env.PROD ? CENTRAL_PROD_BACKEND_URL : 'http://localhost:5001');
 
 export interface BawaalBackendVariant {
   id: string;
