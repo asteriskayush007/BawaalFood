@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { X, ShoppingBag, Phone, MapPin } from 'lucide-react';
-import { BawaalChevronLogo, HexButton } from './DesiPrimitives';
+import { BawaalChevronLogo } from './DesiPrimitives';
 import { useCart } from '../context/CartContext';
 import { useBawaalStore } from '../context/StoreContext';
 import { useRouter, type AppRoute } from '../context/RouterContext';
@@ -12,7 +12,8 @@ const ALL_DRAWER_LINKS: { label: string; hindi: string; to: AppRoute }[] = [
   { label: 'Our Menu', hindi: 'पूरा मेन्यू', to: '/menu' },
   { label: 'Offers & Combos', hindi: 'ऑफर्स व कॉम्बो', to: '/combos' },
   { label: 'My Orders', hindi: 'मेरे ऑर्डर', to: '/orders' },
-  { label: 'Account & OTP', hindi: 'प्रोफाइल', to: '/profile' },
+  { label: 'Account & Profile', hindi: 'प्रोफाइल', to: '/profile' },
+  { label: 'Sign In / Register', hindi: 'लॉगिन / रजिस्टर', to: '/login' },
   { label: 'About Us', hindi: 'हमारी कहानी', to: '/about' },
   { label: 'Food Gallery', hindi: 'फूड गैलरी', to: '/gallery' },
   { label: 'Contact & Order', hindi: 'संपर्क करें', to: '/contact' },
@@ -69,8 +70,15 @@ export const Navbar: React.FC = () => {
             </button>
           </div>
 
-          {/* Right Zone: Offers link + Hexagonal ORDER NOW + Bag Icon */}
+          {/* Right Zone: Account + Offers + Bag Icon */}
           <div className="flex items-center justify-end gap-2.5 sm:gap-4">
+            <button
+              type="button"
+              onClick={() => handleGo('/login')}
+              className="hidden sm:inline-flex items-center px-3 py-1.5 rounded-full bg-[#FFF9EE] hover:bg-[#FFC928] text-[#191512] border-2 border-[#191512] font-display font-extrabold text-[11px] uppercase tracking-wider transition-colors cursor-pointer"
+            >
+              Account
+            </button>
             <button
               type="button"
               onClick={() => handleGo('/combos')}
@@ -78,18 +86,6 @@ export const Navbar: React.FC = () => {
             >
               Offers {offers.length > 0 ? `(${offers.length})` : ''}
             </button>
-            <div className="hidden sm:block">
-              <HexButton
-                variant="cream"
-                size="md"
-                onClick={() => {
-                  if (totalItems > 0) openCart();
-                  else handleGo('/menu');
-                }}
-              >
-                Order Now
-              </HexButton>
-            </div>
 
             <button
               type="button"

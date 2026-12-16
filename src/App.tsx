@@ -20,6 +20,9 @@ import { GalleryPage } from './pages/GalleryPage';
 import { ContactPage } from './pages/ContactPage';
 import { MyOrdersPage } from './pages/MyOrdersPage';
 import { ProfilePage } from './pages/ProfilePage';
+import { LoginPage } from './pages/LoginPage';
+import { RegisterPage } from './pages/RegisterPage';
+import { ProtectedRoute } from './components/ProtectedRoute';
 import { type MenuItem } from './data/menu';
 
 const BawaalAppContent: React.FC = () => {
@@ -79,8 +82,18 @@ const BawaalAppContent: React.FC = () => {
         {route === '/about' && <AboutPage />}
         {route === '/gallery' && <GalleryPage />}
         {route === '/contact' && <ContactPage />}
-        {route === '/orders' && <MyOrdersPage />}
-        {route === '/profile' && <ProfilePage />}
+        {route === '/login' && <LoginPage />}
+        {route === '/register' && <RegisterPage />}
+        {route === '/orders' && (
+          <ProtectedRoute routePath="/orders">
+            <MyOrdersPage />
+          </ProtectedRoute>
+        )}
+        {route === '/profile' && (
+          <ProtectedRoute routePath="/profile">
+            <ProfilePage />
+          </ProtectedRoute>
+        )}
       </main>
 
       <Footer topBg={footerTopColor} />

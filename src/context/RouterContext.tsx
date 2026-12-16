@@ -1,10 +1,22 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { type CategoryId } from '../data/menu';
 
-export type AppRoute = '/' | '/menu' | '/combos' | '/about' | '/gallery' | '/contact' | '/orders' | '/profile';
+export type AppRoute =
+  | '/'
+  | '/menu'
+  | '/combos'
+  | '/about'
+  | '/gallery'
+  | '/contact'
+  | '/orders'
+  | '/profile'
+  | '/login'
+  | '/register';
 
 interface RouterContextValue {
   route: AppRoute;
+  redirectAfterAuth: AppRoute | null;
+  setRedirectAfterAuth: (to: AppRoute | null) => void;
   menuCategoryParam: CategoryId | 'ALL';
   navigate: (to: AppRoute, options?: { category?: CategoryId | 'ALL'; focusSearch?: boolean }) => void;
   setMenuCategoryParam: (cat: CategoryId | 'ALL') => void;
@@ -12,7 +24,18 @@ interface RouterContextValue {
   clearFocusSearch: () => void;
 }
 
-const VALID_ROUTES: AppRoute[] = ['/', '/menu', '/combos', '/about', '/gallery', '/contact', '/orders', '/profile'];
+const VALID_ROUTES: AppRoute[] = [
+  '/',
+  '/menu',
+  '/combos',
+  '/about',
+  '/gallery',
+  '/contact',
+  '/orders',
+  '/profile',
+  '/login',
+  '/register',
+];
 
 function parseRoute(pathname: string): AppRoute {
   const clean = pathname.replace(/\/+$/, '') || '/';
@@ -32,6 +55,7 @@ const RouterContext = createContext<RouterContextValue | null>(null);
 
 export const RouterProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [route, setRoute] = useState<AppRoute>(() => parseRoute(window.location.pathname));
+  const [redirectAfterAuth, setRedirectAfterAuth] = useState<AppRoute | null>(null);
   const [menuCategoryParam, setMenuCategoryParam] = useState<CategoryId | 'ALL'>(() =>
     parseCategoryFromSearch(window.location.search)
   );
@@ -69,6 +93,8 @@ export const RouterProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     <RouterContext.Provider
       value={{
         route,
+        redirectAfterAuth,
+        setRedirectAfterAuth,
         menuCategoryParam,
         navigate,
         setMenuCategoryParam,

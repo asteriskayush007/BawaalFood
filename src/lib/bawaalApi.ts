@@ -196,6 +196,33 @@ export const bawaalApi = {
       body: { phone, token },
     }),
 
+  registerCustomer: (payload: {
+    fullName: string;
+    email: string;
+    phone: string;
+    password: string;
+  }) =>
+    apiRequest<{
+      accessToken: string;
+      expiresIn: number;
+      customer: BawaalCustomerProfile;
+      loyalty: { completedInCycle: number; isNinthOrderFree: boolean };
+    }>('/api/v1/auth/customer/register', {
+      method: 'POST',
+      body: payload,
+    }),
+
+  loginCustomer: (payload: { email: string; password: string }) =>
+    apiRequest<{
+      accessToken: string;
+      expiresIn: number;
+      customer: BawaalCustomerProfile;
+      loyalty: { completedInCycle: number; isNinthOrderFree: boolean };
+    }>('/api/v1/auth/customer/login', {
+      method: 'POST',
+      body: payload,
+    }),
+
   getProfile: (token: string) =>
     apiRequest<{
       customer: BawaalCustomerProfile;

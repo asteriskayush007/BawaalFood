@@ -488,9 +488,33 @@ export const CartDrawer: React.FC = () => {
 
                   {!token ? (
                     <div className="p-4 rounded-2xl bg-[#FFF9EE] border-2 border-[#191512] space-y-3">
-                      <h4 className="font-display font-extrabold text-xs uppercase tracking-wider text-[#164B35]">
-                        Verify Phone Number to Order (Real OTP)
-                      </h4>
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <h4 className="font-display font-extrabold text-xs uppercase tracking-wider text-[#164B35]">
+                          Sign In to Place Order
+                        </h4>
+                        <div className="flex gap-1.5">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              closeCart();
+                              navigate('/login');
+                            }}
+                            className="px-2.5 py-1 bg-[#FFC928] border border-[#191512] rounded-lg font-display font-extrabold text-[10px] uppercase cursor-pointer"
+                          >
+                            Email Login
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              closeCart();
+                              navigate('/register');
+                            }}
+                            className="px-2.5 py-1 bg-[#FFF4DF] border border-[#191512] rounded-lg font-display font-extrabold text-[10px] uppercase cursor-pointer"
+                          >
+                            Register
+                          </button>
+                        </div>
+                      </div>
                       {!otpSent ? (
                         <div className="flex gap-2">
                           <input
