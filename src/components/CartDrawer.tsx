@@ -186,6 +186,10 @@ export const CartDrawer: React.FC = () => {
       if (paymentMethod === 'cod' || !created.razorpay) {
         setPlacedOrderNum(created.order.order_number);
         clearCart();
+        bawaalApi
+          .getProfile(token)
+          .then((p) => setAuthSession(token, p.customer, p.loyalty))
+          .catch(() => {});
         return;
       }
 
@@ -216,6 +220,10 @@ export const CartDrawer: React.FC = () => {
             });
             setPlacedOrderNum(verified.order.order_number);
             clearCart();
+            bawaalApi
+              .getProfile(token)
+              .then((p) => setAuthSession(token, p.customer, p.loyalty))
+              .catch(() => {});
           } catch (err) {
             setCheckoutError(
               err instanceof Error ? err.message : 'Payment signature verification failed.'
